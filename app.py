@@ -23,14 +23,19 @@ HTML_TEMPLATE = """
   <title>Review Sentiment Analyzer</title>
   <style>
     :root {
-      --bg-card: rgba(17, 17, 20, 0.92);
-      --border: rgba(255, 255, 255, 0.1);
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --pos-bg: rgba(16, 185, 129, 0.15);
+      --bg-page: #121519;
+      --bg-textarea: #e5e7eb;
+      --border-textarea: #9ca3af;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-eyebrow: #60a5fa;
+      --text-input: #111827;
+      --btn-bg: #2589e8;
+      --btn-hover: #1d74c9;
+      --pos-bg: rgba(16, 185, 129, 0.14);
       --pos-border: rgba(16, 185, 129, 0.45);
       --pos-text: #34d399;
-      --neg-bg: rgba(239, 68, 68, 0.16);
+      --neg-bg: rgba(239, 68, 68, 0.14);
       --neg-border: rgba(239, 68, 68, 0.45);
       --neg-text: #f87171;
     }
@@ -44,127 +49,129 @@ HTML_TEMPLATE = """
 
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      background-color: var(--bg-page);
       color: var(--text-main);
-      background: linear-gradient(135deg, #09090b 0%, #dc2626 100%);
+      padding: 48px 28px;
     }
 
     .container {
       width: 100%;
-      max-width: 640px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(12px);
+      max-width: 780px;
+      margin: 0 auto;
     }
 
-    .badge-top {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #fca5a5;
-      background: rgba(220, 38, 38, 0.18);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
+      color: var(--text-eyebrow);
       margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 42px;
       font-weight: 700;
-      margin-bottom: 8px;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 12px;
     }
 
     .subtitle {
+      font-size: 16px;
       color: var(--text-muted);
-      font-size: 14px;
       line-height: 1.5;
       margin-bottom: 24px;
     }
 
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
     textarea {
       width: 100%;
-      min-height: 140px;
+      min-height: 155px;
       resize: vertical;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #09090b;
-      color: var(--text-main);
-      padding: 14px 16px;
-      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-textarea);
+      background-color: var(--bg-textarea);
+      color: var(--text-input);
+      padding: 16px 18px;
+      font-size: 16px;
       line-height: 1.5;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
     textarea:focus {
       outline: none;
-      border-color: #ef4444;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+      background-color: #f3f4f6;
+      border-color: var(--btn-bg);
+      box-shadow: 0 0 0 3px rgba(37, 137, 232, 0.28);
     }
 
     .actions {
       display: flex;
+      align-items: center;
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 20px;
     }
 
-    button {
-      flex: 1;
-      padding: 13px 20px;
+    .submit-btn {
+      padding: 13px 24px;
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
+      background-color: var(--btn-bg);
+      color: #ffffff;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      color: #ffffff;
-      background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
-      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      transition: background-color 0.2s, transform 0.12s;
     }
 
-    button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.35);
+    .submit-btn:hover {
+      background-color: var(--btn-hover);
     }
 
-    button:active {
-      transform: translateY(0);
+    .submit-btn:active {
+      transform: translateY(1px);
     }
 
     .clear-btn {
-      flex: 0 0 auto;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
     }
 
     .clear-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      box-shadow: none;
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
     }
 
     .result-card {
-      margin-top: 24px;
-      padding: 20px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
+      margin-top: 28px;
+      padding: 20px 22px;
+      border-radius: 12px;
+      border: 1px solid #2d333b;
+      background-color: #181c22;
     }
 
     .result-card.positive {
-      background: var(--pos-bg);
+      background-color: var(--pos-bg);
       border-color: var(--pos-border);
     }
 
     .result-card.negative {
-      background: var(--neg-bg);
+      background-color: var(--neg-bg);
       border-color: var(--neg-border);
     }
 
@@ -179,7 +186,6 @@ HTML_TEMPLATE = """
     .sentiment-label {
       font-size: 20px;
       font-weight: 700;
-      text-transform: capitalize;
     }
 
     .positive .sentiment-label {
@@ -195,22 +201,22 @@ HTML_TEMPLATE = """
       font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.35);
+      background-color: rgba(18, 21, 25, 0.7);
       color: var(--text-main);
     }
 
     .review-preview {
       font-size: 14px;
-      color: #e4e4e7;
+      color: #d1d5db;
       line-height: 1.5;
       word-break: break-word;
     }
 
     .error-msg {
-      margin-top: 16px;
+      margin-top: 18px;
       padding: 12px 16px;
       border-radius: 10px;
-      background: var(--neg-bg);
+      background-color: var(--neg-bg);
       border: 1px solid var(--neg-border);
       color: var(--neg-text);
       font-size: 14px;
@@ -219,22 +225,22 @@ HTML_TEMPLATE = """
 </head>
 <body>
   <div class="container">
-    <span class="badge-top">TF-IDF + MultinomialNB</span>
+    <div class="eyebrow">Sentiment Model</div>
     <h1>Review Sentiment Analyzer</h1>
     <p class="subtitle">
-      Enter a review below to classify its sentiment and view model confidence.
+      Enter a review below to inspect its predicted sentiment and model score.
     </p>
 
     <form method="POST" action="/">
+      <label for="review" class="field-label">Customer Review</label>
       <textarea
         id="review"
         name="review"
-        placeholder="Type or paste a review here (e.g., 'The cinematography was stunning and the acting felt genuine')..."
         required
       >{{ review_text or '' }}</textarea>
 
       <div class="actions">
-        <button type="submit">Analyze Sentiment</button>
+        <button type="submit" class="submit-btn">Predict Sentiment &amp; Score</button>
         <button type="button" class="clear-btn" onclick="clearForm()">Clear</button>
       </div>
     </form>
